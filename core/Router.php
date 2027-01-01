@@ -31,10 +31,11 @@ class Router
                 if (!empty($route->middleware)) {
                     foreach (array_reverse($route->middleware) as $middleware) {
                         $middlewareClass = "App\\Middleware\\" . ucfirst($middleware) . "Middleware";
-                        if (class_exists($middlewareClass)) {
-                            $next = $handler;
-                            $handler = fn() => $middlewareClass::handle($request, $response, $next);
+                        if (!class_exists($middlewareClass)) {
+                            throw new \RuntimeException("Middleware not found: {$middlewareClass}");
                         }
+                        $next = $handler;
+                        $handler = fn() => $middlewareClass::handle($request, $response, $next);
                     }
                 }
 

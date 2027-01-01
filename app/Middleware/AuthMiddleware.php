@@ -9,7 +9,7 @@ class AuthMiddleware
     public static function handle($request, $response, $next)
     {
 
-        if (!$request->cookies['username']) {
+        if (empty($request->cookies['username'])) {
 
             Logger::info('Unauthorized Access');
 

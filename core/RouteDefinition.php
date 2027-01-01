@@ -6,7 +6,6 @@ class RouteDefinition
 {
     public $method;
     public $uri;
-    public $page;
     public $middleware = [];
     public $handler;
 

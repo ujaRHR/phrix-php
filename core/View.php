@@ -19,7 +19,7 @@ class View
             return;
         }
 
-        extract($data);
+        extract($data, EXTR_SKIP);
 
         $content = file_get_contents($file);
 
@@ -30,14 +30,14 @@ class View
         }
 
         // Handling @include('partials/xyz or pages/abc')
-        $content = preg_replace_callback('/@include\([\'"](.+)[\'"]\)/', function ($m) {
+        $content = preg_replace_callback('/@include\([\'"](.+?)[\'"]\)/', function ($m) {
             $map = [
                 'partials' => __DIR__ . '/../app/Views/partials/',
                 'pages' => __DIR__ . '/../app/Views/pages/',
             ];
 
             $parts = explode('/', $m[1], 2);
-            if (count($parts) !== 2 || !isset($map[$parts[0]])) {
+            if (count($parts) !== 2 || !isset($map[$parts[0]]) || strpos($parts[1], '..') !== false) {
                 return "<!-- Invalid include: {$m[1]} -->";
             }
 
@@ -52,7 +52,7 @@ class View
         }, $content);
 
         // Handling @asset('files...')
-        $content = preg_replace_callback('/@asset\([\'"](.+)[\'"]\)/', function ($matches) {
+        $content = preg_replace_callback('/@asset\([\'"](.+?)[\'"]\)/', function ($matches) {
             return '/assets/' . ltrim($matches[1], '/');
         }, $content);
 

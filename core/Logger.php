@@ -4,7 +4,7 @@ namespace Core;
 
 class Logger
 {
-    protected static $logFile = __DIR__ . '/../public/storage/logs/app.log';
+    protected static $logFile = __DIR__ . '/../storage/logs/app.log';
 
     public static function info($message)
     {
@@ -20,17 +20,12 @@ class Logger
     {
         $logDir = dirname(self::$logFile);
         if (!is_dir($logDir)) {
-            mkdir($logDir, 0777, true);
+            mkdir($logDir, 0755, true);
         }
 
         $date = date('Y-m-d H:i:s');
         $formatted = "[$date][$level] $message" . PHP_EOL;
 
-        if (!file_exists(self::$logFile)) {
-            touch(self::$logFile);
-            chmod(self::$logFile, 0666);
-        }
-
-        file_put_contents(self::$logFile, $formatted, FILE_APPEND);
+        file_put_contents(self::$logFile, $formatted, FILE_APPEND | LOCK_EX);
     }
 }

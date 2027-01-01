@@ -34,7 +34,6 @@ class Response
 
     public function view($page, $data = [])
     {
-        extract($data);
         View::render($page, $data);
         return $this;
     }
