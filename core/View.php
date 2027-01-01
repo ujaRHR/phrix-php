@@ -57,8 +57,17 @@ class View
         }, $content);
 
 
+        $cacheDir = "{$view_base}/storage/cache/views";
+        if (!is_dir($cacheDir)) {
+            mkdir($cacheDir, 0755, true);
+        }
+        $compiled = "{$cacheDir}/" . md5($content) . '.php';
+        if (!file_exists($compiled)) {
+            file_put_contents($compiled, $content, LOCK_EX);
+        }
+
         try {
-            eval("?>$content<?php ");
+            require $compiled;
         } catch (\Throwable $e) {
             echo "Template error: " . $e->getMessage();
         }

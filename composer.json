@@ -16,5 +16,7 @@
             "App\\": "app/"
         }
     },
-    "require": {}
+    "require": {
+        "php": ">=7.4"
+    }
 }

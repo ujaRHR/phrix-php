@@ -18,8 +18,8 @@ class Request
         $this->get     = $_GET;
         $this->post    = $_POST;
         $this->server  = $_SERVER;
-        $this->method  = $_SERVER['REQUEST_METHOD'];
-        $this->uri     = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+        $this->method  = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+        $this->uri     = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
         $this->body    = file_get_contents('php://input');
         $this->cookies = $_COOKIE;
         $this->headers = function_exists('getallheaders') ? getallheaders() : [];

@@ -8,8 +8,12 @@ class AuthMiddleware
 {
     public static function handle($request, $response, $next)
     {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
 
-        if (empty($request->cookies['username'])) {
+        // shortcut: session presence only; add CSRF/role checks when needed
+        if (empty($_SESSION['user_id'])) {
 
             Logger::info('Unauthorized Access');
 
